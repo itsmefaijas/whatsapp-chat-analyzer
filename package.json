@@ -1,0 +1,1 @@
+{ "name": "whatsapp-chat-analyzer", "version": "1.0.0", "description": "Private WhatsApp chat export statistics", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "analyzer.js", "scripts": { "test": "node --test" } }

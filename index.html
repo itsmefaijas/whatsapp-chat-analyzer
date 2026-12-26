@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Chat Analyzer (private, in your browser)</title>
+  <meta name="description" content="See who talks most, busiest hours, top words and emoji in a WhatsApp chat export. The file never leaves your device.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>WhatsApp Chat Analyzer</h1></header>
+  <main>
+    <p class="lead">Open a WhatsApp chat, tap <b>⋮ → More → Export chat → Without media</b> (iPhone: contact name → Export Chat), and choose the .txt file here. It is read on your device only, never uploaded.</p>
+    <label class="drop card" id="drop">
+      <input type="file" id="file" accept=".txt,text/plain" hidden>
+      <b>Choose the exported .txt file</b><br><span class="muted">or drop it here</span>
+    </label>
+    <p id="error" class="error" hidden></p>
+    <div id="report" hidden>
+      <section class="card"><h2 id="range"></h2><div class="kpis" id="kpis"></div></section>
+      <section class="card"><h2>Who talks most</h2><div id="people"></div></section>
+      <section class="card"><h2>Busy hours</h2><div class="bars" id="hours"></div><div class="axis" id="hoursAxis"></div></section>
+      <section class="card"><h2>Days of the week</h2><div id="week"></div></section>
+      <section class="card"><h2>Messages per month</h2><div class="bars" id="months"></div><div class="axis" id="monthsAxis"></div></section>
+      <section class="card"><h2>Top words</h2><div class="cloud" id="words"></div></section>
+      <section class="card"><h2>Top emoji</h2><div id="emoji"></div></section>
+    </div>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/whatsapp-chat-analyzer">Source on GitHub</a> · MIT · No data leaves your browser</footer>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
