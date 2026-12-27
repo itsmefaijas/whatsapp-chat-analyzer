@@ -57,3 +57,47 @@ test('ambiguous dates default to day-first', () => {
   assert.equal(A.detectOrder(['01/02/2026, 10:00 - A: x']), 'DMY');
   assert.equal(A.detectOrder(['02/13/2026, 10:00 - A: x']), 'MDY');
 });
+
+const fs = require('node:fs');
+const path = require('node:path');
+const chat = [
+  '01/12/2026, 08:00 - Faijas: Good morning, meeting today?',
+  '01/12/2026, 08:10 - Sara: Yes at 10',
+  '01/12/2026, 08:12 - Faijas: Great, see you at the office',
+  '01/12/2026, 08:42 - Sara: Running late, traffic near Sohar roundabout today sorry',
+  '05/12/2026, 20:00 - Sara: Did you send the invoice?',
+  '05/12/2026, 20:05 - Faijas: Sending the invoice now',
+  '06/12/2026, 07:00 - Faijas: Invoice sent'
+].join('\n');
+
+test('habits: reply times, starters, longest message', () => {
+  const h = A.habits(A.parse(chat));
+  const f = h.find(x => x.name === 'Faijas'), s = h.find(x => x.name === 'Sara');
+  assert.equal(f.started, 2); assert.equal(s.started, 1);
+  assert.equal(s.replyMinutes, 20); assert.equal(f.replyMinutes, 3.5);
+  assert.match(s.longest, /roundabout/); assert.equal(A.fmtMin(90), '1.5 h'); assert.equal(A.fmtMin(0.5), '30 s');
+});
+
+test('filter, heatmap, search, silence', () => {
+  const m = A.parse(chat);
+  assert.equal(A.filter(m, { from: '2026-12-05' }).length, 3);
+  assert.equal(A.filter(m, { to: '2026-12-01', author: 'Sara' }).length, 2);
+  const g = A.heatmap(m); assert.equal(g.length, 7); assert.equal(g[2][8], 4, '1 Dec 2026 is a Tuesday');
+  const r = A.search(m, 'INVOICE'); assert.equal(r.count, 3); assert.deepEqual(r.byPerson[0], ['Faijas', 2]); assert.deepEqual(r.byMonth, [['2026-12', 3]]);
+  const q = A.longestSilence(m); assert.ok(q.days > 4 && q.days < 4.6);
+});
+
+test('summary and CSV', () => {
+  const m = A.parse(chat), s = A.stats(m), t = A.summary(s, A.habits(m));
+  assert.match(t, /7 messages, 2 people/); assert.match(t, /Faijas: 4 messages \(57%\)/);
+  const csv = A.toCsv(m).trim().split('\n'); assert.equal(csv.length, 8); assert.equal(csv[1], '2026-12-01,08:00,Faijas,"Good morning, meeting today?",');
+});
+
+test('reads the chat out of an exported zip', async () => {
+  for (const f of ['chat-deflate.zip', 'chat-stored.zip']) {
+    const buf = fs.readFileSync(path.join(__dirname, 'fixtures', f));
+    const text = await A.unzipChat(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length));
+    const m = A.parse(text); assert.equal(m.length, 2, f); assert.equal(m[1].author, 'Omar');
+  }
+  await assert.rejects(A.unzipChat(new Uint8Array([1, 2, 3]).buffer));
+});

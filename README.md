@@ -8,7 +8,19 @@ See the story of a WhatsApp chat: who talks most, the busiest hours and days, me
 
 1. In WhatsApp open the chat → **⋮ → More → Export chat → Without media** (iPhone: tap the name → **Export Chat**).
 2. Save the `.txt` file (unzip it first on iPhone).
-3. Open the page and choose the file.
+3. Open the page and choose the file. The iPhone `.zip` works too, no need to unzip.
+
+No chat at hand? Press **Try a sample chat**.
+
+## What you see
+
+- Messages, people, active days, longest daily streak, media, links, deleted messages and the longest quiet spell
+- Who talks most, busy hours, days of the week, messages per month, top words and emoji
+- Conversation habits: who starts chats, each person's usual reply time and their longest message
+- A day-by-hour heatmap of when you talk
+- Search any word or phrase: how often, who says it most, and the latest messages with it
+- Filter everything by date range or by one person
+- Copy or save a short summary, or save every message as a CSV for a spreadsheet
 
 ## What it handles
 

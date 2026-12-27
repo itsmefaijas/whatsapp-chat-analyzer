@@ -21,12 +21,28 @@
   <main>
     <p class="lead">Open a WhatsApp chat, tap <b>⋮ → More → Export chat → Without media</b> (iPhone: contact name → Export Chat), and choose the .txt file here. It is read on your device only, never uploaded.</p>
     <label class="drop card" id="drop">
-      <input type="file" id="file" accept=".txt,text/plain" hidden>
-      <b>Choose the exported .txt file</b><br><span class="muted">or drop it here</span>
+      <input type="file" id="file" accept=".txt,.zip,text/plain,application/zip" hidden>
+      <b>Choose the exported .txt or .zip file</b><br><span class="muted">or drop it here</span>
     </label>
+    <p class="center"><button type="button" id="demo">Try a sample chat</button></p>
     <p id="error" class="error" hidden></p>
     <div id="report" hidden>
-      <section class="card"><h2 id="range"></h2><div class="kpis" id="kpis"></div></section>
+      <section class="card filters">
+        <label class="field"><span>From</span><input type="date" id="fFrom"></label>
+        <label class="field"><span>To</span><input type="date" id="fTo"></label>
+        <label class="field"><span>Person</span><select id="fWho"><option value="">Everyone</option></select></label>
+        <button type="button" id="fReset">Show all</button>
+      </section>
+      <section class="card"><h2 id="range"></h2><div class="kpis" id="kpis"></div>
+        <div class="actions"><button type="button" id="copySum">Copy summary</button><button type="button" id="dlSum">Save summary (.txt)</button><button type="button" id="dlCsv">Save all messages (.csv)</button></div>
+      </section>
+      <section class="card"><h2>Conversation habits</h2><div style="overflow-x:auto"><table class="habits"><thead><tr><th>Person</th><th>Started chats</th><th>Usual reply time</th><th>Longest message</th></tr></thead><tbody id="habits"></tbody></table></div>
+        <p class="muted">A chat counts as started after 6 hours of quiet. Reply time is the middle value of replies within those 6 hours.</p></section>
+      <section class="card"><h2>When you talk</h2><div class="heat" id="heat"></div><p class="muted">Darker squares mean more messages at that hour of that day.</p></section>
+      <section class="card"><h2>Search the chat</h2>
+        <label class="field"><span>Word or phrase</span><input type="search" id="q" placeholder="e.g. love, invoice, inshallah"></label>
+        <p id="qOut"></p><div id="qPeople"></div><ul class="hits" id="qHits"></ul>
+      </section>
       <section class="card"><h2>Who talks most</h2><div id="people"></div></section>
       <section class="card"><h2>Busy hours</h2><div class="bars" id="hours"></div><div class="axis" id="hoursAxis"></div></section>
       <section class="card"><h2>Days of the week</h2><div id="week"></div></section>

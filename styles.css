@@ -104,3 +104,12 @@ footer a{color:var(--blue);font-weight:600}
 .hbar i{display:block;height:.9rem;background:var(--blue);border-radius:4px}
 .cloud span{display:inline-block;margin:.2rem .4rem;color:var(--blue)}
 .emo{font-size:1.5rem;display:inline-block;margin:.2rem .5rem}.emo small{font-size:.8rem;color:var(--muted)}
+
+/* v3 features */
+.center{text-align:center}
+.filters{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}.filters .field{flex:1 1 9rem;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.habits{width:100%;border-collapse:collapse}.habits th,.habits td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);font-size:.92rem}.habits th{color:var(--muted);font-weight:600}
+.heat{display:grid;grid-template-columns:2.4rem repeat(24,1fr);gap:2px;align-items:center}.heat i{display:block;aspect-ratio:1;border-radius:3px;background:var(--blue)}
+.heat .hl,.heat .dl{font-size:.68rem;color:var(--muted)}.heat .hl{text-align:left}
+.hits{list-style:none;padding:0;margin:.5rem 0 0;max-height:24rem;overflow:auto}.hits li{border-bottom:1px solid var(--line);padding:.5rem 0}.hits small{display:block;color:var(--muted)}.hits span{white-space:pre-wrap}
