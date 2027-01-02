@@ -47,4 +47,4 @@ No server, no analytics, no external scripts. You can open the page offline afte
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
